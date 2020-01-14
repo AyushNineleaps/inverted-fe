@@ -1,0 +1,126 @@
+@import "./../../../../styles.scss";
+
+table {
+  width: 100%;
+}
+
+.example-spacer {
+  flex: 1 1 auto;
+}
+
+td, th{
+ 
+  width: 15%;
+} 
+.employee-search-bar {
+  font-size: 14px;
+  width: 100%;
+  top: 10px;
+}
+
+td.mat-cell
+{
+  border-bottom-width: 0px;
+}
+
+.mat-footer-row
+{
+  border-bottom-width: 0px;
+}
+.mat-row:nth-child(even){
+  background-color: #FCFAFB;
+  }
+
+tr.mat-header-row
+{
+  text-transform: uppercase;
+  font-weight: bold;
+  background:#7D6E74;
+  color: white;
+}
+::ng-deep .mat-sort-header-sorted {
+  color: white; 
+  ;/*change color of header*/
+}
+::ng-deep .mat-sort-header-arrow {
+  color:white;
+}
+::ng-deep .mat-sort-header-button 
+{
+  text-transform: uppercase;
+  
+  color: white;
+}
+::ng-deep th.mat-header-cell
+{
+  color: white;
+  
+
+}
+.add-employee-toolbar
+{
+ background:transparent;
+}
+.add-employee-button
+{
+ background-color: $color-button-primary;
+ color: $color-button-primary-text;
+
+}
+
+.mat-header-cell
+{
+  color:white;
+  font-weight: 600;
+ 
+}
+
+.employee-list-header
+{
+ margin-left:.5%;
+}
+
+.mat-toolbar-row
+{
+  padding-left:.5%;
+}
+
+.mat-divider
+{
+  margin-top: .5%;
+  margin-bottom: .5%;
+}
+.view-employee-button, .edit-employee-button,.change-feature-button
+{
+  margin-right: 8px;
+  color: #CD5383;
+}
+
+
+.mat-icon-button
+{
+  color: $color-button-primary
+}
+.mat-menu-item
+{
+  color:$color-button-primary
+}
+
+.feature-employee-icon
+{
+  color: $color-button-primary
+}
+
+.hide
+{
+  display: none;
+}
+.employee-name-display
+{
+  text-transform: bold;
+  font-weight: 600;
+  color: $color-button-primary;
+}
+
+
+
