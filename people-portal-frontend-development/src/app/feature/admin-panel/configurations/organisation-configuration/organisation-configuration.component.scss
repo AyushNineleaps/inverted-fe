@@ -1,0 +1,82 @@
+@import "../../../../../styles.scss";
+.feature-container,
+.department-container,
+.group-container {
+  // max-width: 500px;
+  margin: 50px auto;
+  text-align: center;
+}
+.mat-card {
+  box-shadow: 1px 1px 6px 1px lightgray;
+}
+
+.list-departments:hover {
+  background-color: rgba(205, 83, 131, 0.12);
+  padding: 10px;
+  margin: 10px 0;
+  height: 40px;
+  cursor: pointer;
+}
+.list-departments {
+  padding: 10px;
+  margin: 10px 0;
+  height: 40px;
+  text-align: left;
+
+}
+.remove {
+  float: right;
+}
+
+.mat-raised-button {
+  background-color: $color-button-primary;
+  color: $color-button-primary-text;
+}
+
+.active {
+  background-color: #d1c0c6;
+}
+
+
+.group-buttons {
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+}
+#add-designation-button,
+#add-group-button {
+  margin: 10px;
+}
+
+.department-heading {
+  text-align: center;
+}
+.group-list,
+.feature-list,
+.department-list {
+  max-height: 470px;
+  overflow: auto;
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+.sec1,
+.sec2,
+.sec3 {
+  margin: 10px;
+  overflow: auto;
+  background-color: #fff;
+}
+
+.department {
+  text-align: center;
+  font-size: 20px;
+  margin: 50px auto;
+}
+.mat-tree {
+  margin: 0 50px;
+}
+.parent-node {
+  background-color: #d1c0c6;
+  float: right;
+}

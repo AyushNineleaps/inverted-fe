@@ -1,0 +1,43 @@
+<header class="title">
+  <strong>PEOPLE</strong>
+  <p>PORTAL</p>
+</header>
+<!-- <mat-toolbar ></mat-toolbar> -->
+<header class="site-header">
+  <div (click)="onClick()" class="menu-bar">
+    <div
+      class="icon-bar"
+      [@hamburguerX]="isHamburguer ? 'hamburguer' : 'topX'"
+    ></div>
+    <div
+      class="icon-bar"
+      [@hamburguerX]="isHamburguer ? 'hamburguer' : 'hide'"
+    ></div>
+    <div
+      class="icon-bar"
+      [@hamburguerX]="isHamburguer ? 'hamburguer' : 'bottomX'"
+    ></div>
+  </div>
+
+  <nav class="site-nav">
+    <a class="logo" *ngFor="let route of routeArray">{{route}}/</a>
+  </nav>
+
+  <div class="actions">
+    <div class="notifcation">
+      <i class="material-icons" matTooltip="Search">
+        search
+      </i>
+    </div>
+    <div class="vertical"></div>
+    <div class="profile">
+      <i class="material-icons" matTooltip="Profile"> perm_identity</i>
+    </div>
+    <div class="vertical"></div>
+    <div class="sign-out-link">
+      <i class="material-icons" matTooltip="Sign Out">
+        exit_to_app
+      </i>
+    </div>
+  </div>
+</header>

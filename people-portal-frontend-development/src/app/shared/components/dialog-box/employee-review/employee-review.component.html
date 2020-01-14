@@ -1,0 +1,65 @@
+<h1 mat-dialog-title>Review Employee Information</h1>
+<div mat-dialog-content class="dialog-body">
+        <mat-list>
+                <mat-list-item>
+                        <label>Name</label>
+                        <h4>&nbsp; {{data.firstNameCtrl}} &nbsp; {{data.middleNameCtrl}} &nbsp; {{data.lastNameCtrl}}</h4>
+                </mat-list-item>
+                <mat-list-item>
+                        <label>Date of joining</label>
+                        <h4>&nbsp;{{data.dojCtrl | date}}</h4>
+                </mat-list-item>
+                <mat-list-item>
+                        <label>Date of birth</label>
+                        <h4>&nbsp;{{data.dobCtrl | date}}</h4>
+                </mat-list-item>
+                <mat-list-item>
+                        <label>Phone number</label>
+                        <h4>&nbsp;{{data.phoneNumberCtrl}}</h4>
+                </mat-list-item>
+                <mat-list-item>
+                        <label>Gender</label>
+                        <h4>&nbsp;{{data.genderCtrl}}</h4>
+                </mat-list-item>
+                <mat-list-item>
+                        <label>Employee ID</label>
+                        <h4>&nbsp;{{data.employeeIdCtrl}}</h4>
+                </mat-list-item>
+                <mat-list-item>
+                        <label>Company Email</label>
+                        <h4>&nbsp;{{data.companyEmailCtrl}}</h4>
+                </mat-list-item>
+                <mat-list-item>
+                        <label>Personal Email</label>
+                        <h4>&nbsp;{{data.personalEmailCtrl}}</h4>
+                </mat-list-item>
+                <mat-list-item>
+                        <label>Primary Skill</label>
+                        <h4>&nbsp;{{data.primarySkillCtrl}}</h4>
+                </mat-list-item>
+                <mat-list-item>
+                        <label>Experience</label>
+                        <h4>&nbsp;{{data.experience}}</h4>
+                </mat-list-item>
+                <mat-list-item>
+                        <label>Department</label>
+                        <h4>&nbsp;{{data.department}}</h4>
+                </mat-list-item>
+                <mat-list-item>
+                        <label>Designation</label>
+                        <h4>&nbsp;{{data.designation}}</h4>
+                </mat-list-item>
+                <mat-list-item>
+                        <label>Github</label>
+                        <h4>{{data.githubLink}}</h4>
+                </mat-list-item>
+                <mat-list-item>
+                        <label>LinkedIn</label>
+                        <h4>&nbsp;{{data.linkedInLink}}</h4>
+                </mat-list-item>
+        </mat-list>
+</div>
+<div mat-dialog-actions>
+        <button mat-button (click)="onNoClick()">No Thanks</button>
+        <button mat-button [mat-dialog-close]="data.animal" cdkFocusInitial>Ok</button>
+</div>
