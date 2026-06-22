@@ -28,9 +28,9 @@ function handleApiError(error: unknown): never {
   } satisfies ApiError;
 }
 
-export async function apiGet<T>(url: string): Promise<T> {
+export async function apiGet<T>(url: string,query_param?:any): Promise<T> {
   try {
-    const response = await api.get<T>(url);
+    const response = await api.get<T>(url,{params:query_param});
     return response.data;
   } catch (error) {
     handleApiError(error);

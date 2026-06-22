@@ -8,8 +8,6 @@ const Navbar = () => {
   const { user, loading, authLogoutUser } = useAuth();
   const router = useRouter();
 
-
-
   if (!user || loading) {
     return null;
   }
@@ -22,23 +20,27 @@ const Navbar = () => {
         </div>
 
         <div className="flex justify-between gap-2 divide-x divide-gray-300 dark:divide-gray-700">
+          {(user.user.role === "admin" || user.user.role === "visitor") && (
+            <div className="pr-4">
+              <Link href="/landing">Profile</Link>
+            </div>
+          )}
+          {user.user.role === "admin" && (
+            <div className="pl-4 pr-4">
+              <Link href="/dashboard/users">Users List</Link>
+            </div>
+          )}
 
-        {(user.user.role === "admin" || user.user.role === "visitor") && (
-          <div className="pr-4">
-            <Link href="/landing">Profile</Link>
-          </div>
-        )}
-        {user.user.role === "admin" && (
-          <div className="pl-4 pr-4">
-            <Link href="/dashboard/users">Users List</Link>
-          </div>
-        )}
-
-              {(user.user.role === "admin" || user.user.role === "visitor") && (
-          <div className="pl-4">
-            <Link href="/dashboard/resume">Resume</Link>
-          </div>
-        )}
+          {(user.user.role === "admin" || user.user.role === "visitor") && (
+            <div className="pl-4 pr-4">
+              <Link href="/dashboard/resume">Resume</Link>
+            </div>
+          )}
+          {(user.user.role === "admin") && (
+            <div className="pl-4">
+              <Link href="/dashboard/candidate-search">Search</Link>
+            </div>
+          )}
         </div>
 
         <div className="flex items-center gap-4">

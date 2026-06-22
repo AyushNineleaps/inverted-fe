@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { toast } from "sonner";
 
-const Login = () => {
+const Login = () => { 
   const { user, loading } = useAuth();
   const [login, setLogin] = useState(true);
   const [name, setName] = useState("");

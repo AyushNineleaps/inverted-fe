@@ -14,6 +14,7 @@ export interface IResume {
   updated_at: string; 
   skills: Skill[];
   created_by_name:string;
+  match_percent?:number
 }
 
 
