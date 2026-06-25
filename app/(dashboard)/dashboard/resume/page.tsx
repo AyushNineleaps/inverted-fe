@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { toast } from "sonner";
 import ResumeUpload from "@/components/resume-upload";
 import { ApiError } from "@/lib/api-client";
-import { getResumeList } from "@/services/resume.service";
+import { generateEmbeddings, getResumeList } from "@/services/resume.service";
 import { ResumeResponse, Skill, IResume } from "@/types/resume";
 
 const Resume = () => {
@@ -28,8 +28,27 @@ const Resume = () => {
     fetchResumeList();
   }, []);
 
+  const embeddingHandler = async () => {
+    try {
+      toast.success("embedding process triggered.");
+      const data = await generateEmbeddings();
+      toast.success("embedding generated and saved in chromaDB");
+    } catch (error) {
+      const err = error as ApiError;
+      toast.error(err.message);
+    }
+  };
   return (
     <div className="space-y-6">
+      <div className="flex justify-end pr-12 py-4">
+
+      <button
+        className="flex cursor-pointer bg-primary text-background p-2 rounded font-medium"
+        onClick={embeddingHandler}
+        >
+        create embedding
+      </button>
+        </div>
       <ResumeUpload />
 
       <div>
@@ -75,7 +94,6 @@ const Resume = () => {
 
                   return (
                     <tr key={resume.id} className="border-border">
-
                       <td className="px-4 py-3 text-foreground font-mono">
                         {resume.id.slice(0, 8)}...
                       </td>

@@ -1,11 +1,12 @@
 "use client";
 import { ApiError } from "@/lib/api-client";
 import { resumeUpload } from "@/services/resume.service";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { toast } from "sonner";
 
 const ResumeUpload = () => {
   const [file, setFile] = useState<File | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null); // 2. Created ref for the input
   const submitHandler = async () => {
     console.log(file);
     if (!file) {
@@ -22,6 +23,10 @@ const ResumeUpload = () => {
       
       const response = await resumeUpload(formData);
       console.log(response);
+      setFile(null); 
+      if (fileInputRef.current) {
+        fileInputRef.current.value = ""; 
+      }
       toast.success("Resume uploaded successfully");
     } catch (error) {
       const err = error as ApiError;
@@ -47,6 +52,7 @@ const ResumeUpload = () => {
         </label>
 
         <input
+          ref={fileInputRef}
           id="resume-upload"
           className="hidden"
           accept="application/pdf"

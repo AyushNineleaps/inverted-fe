@@ -12,3 +12,7 @@ export const getResumeList = () => {
 export const searchResumeList = (payload: { search_term: string }) => {
   return apiGet<ResumeResponse>("/resume/search",payload);
 };
+
+export const generateEmbeddings = () => {
+  return apiGet<ResumeResponse>("/resume/start-embedding");
+};
