@@ -36,9 +36,14 @@ const Navbar = () => {
               <Link href="/dashboard/resume">Resume</Link>
             </div>
           )}
-          {(user.user.role === "admin") && (
-            <div className="pl-4">
+          {user.user.role === "admin" && (
+            <div className="pl-4 pr-4">
               <Link href="/dashboard/candidate-search">Search</Link>
+            </div>
+          )}
+          {user.user.role === "admin" && (
+            <div className="pl-4 pr-4">
+              <Link href="/dashboard/chatbot">Bot</Link>
             </div>
           )}
         </div>
