@@ -10,35 +10,63 @@ function Chatbot() {
   const [userInput, setUserInput] = useState<string>("");
   const [chats, setChats] = useState<ChatbotResponse[]>([]);
   const chatInputRef = useRef<HTMLInputElement>(null); // 2. Created ref for the input
+  const [sessionId, setSessionId] = useState<string>("");
 
-  const botSubmitHander = async (userInput: string) => {
+  const generateSessionId = (): string => {
+    return `session_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+  };
+  useEffect(() => {
+    let localSession = localStorage.getItem("chatbot_session_id");
+
+    if (!localSession) {
+      localSession = generateSessionId();
+      localStorage.setItem("chatbot_session_id", localSession);
+    }
+
+    setSessionId(localSession);
+  }, []);
+  console.log(sessionId);
+
+  const botSubmitHander = async (textToSend: string) => {
+    if (!textToSend.trim()) return;
+
     try {
-      const _chats = [...chats];
-      _chats.push({
-        message: userInput,
-        creator: "User",
-      });
-      const response = await askbot(userInput);
-      _chats.push(response);
-      setChats(_chats);
+      // 1. Clear input field immediately so user knows it's submitted
       if (chatInputRef.current) {
         chatInputRef.current.value = "";
       }
+      setUserInput("");
+
+      // 2. Append user message locally
+      const updatedChats = [
+        ...chats,
+        {
+          message: textToSend,
+          creator: "User",
+        },
+      ];
+      setChats(updatedChats);
+
+      // 3. Fetch response and update state
+      const response = await askbot({
+        user_input: textToSend,
+        session_id: sessionId,
+      });
+      setChats([...updatedChats, response]);
+
       console.log(chats);
     } catch (error) {
       const err = error as ApiError;
       toast.error(err.message);
     }
   };
-  useEffect(() => {
-    if (!userInput.trim()) return;
 
-    const delayDebounceFn = setTimeout(() => {
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter") {
       botSubmitHander(userInput);
-    }, 1000); // 1second delay
+    }
+  };
 
-    return () => clearTimeout(delayDebounceFn);
-  }, [userInput]);
   return (
     <div className="flex max-w-2xl flex-col rounded-xl border border-border bg-card p-4 shadow-sm mx-auto my-6">
       {/* Header */}
@@ -56,10 +84,10 @@ function Chatbot() {
             // or adjusting the layout cleanly per message block
             return (
               <div
+                key={index}
                 className={`flex w-full ${chat.creator === "bot" ? "justify-start" : "justify-end"} mb-4`}
               >
                 <div
-                  key={index}
                   className={`flex max-w-[75%] flex-col gap-1 ${chat.creator === "bot" ? "items-start" : "items-end"}`}
                 >
                   <div
@@ -102,14 +130,22 @@ function Chatbot() {
       </div>
 
       {/* Input Area */}
-      <div className="mt-4 pt-3 border-t border-border">
+      <div className="mt-4 pt-3 border-t border-border flex gap-2">
         <input
           ref={chatInputRef}
           type="text"
           placeholder="Ask a question"
           onChange={(event) => setUserInput(event.target.value)}
-          className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 transition-all"
+          onKeyDown={handleKeyDown}
+          className="flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 transition-all"
         />
+        <button
+          type="button"
+          onClick={() => botSubmitHander(userInput)}
+          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+        >
+          Send
+        </button>
       </div>
     </div>
   );

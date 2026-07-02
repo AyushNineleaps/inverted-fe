@@ -42,8 +42,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       setUser(null);
       await performLogout();
-      console.log("here logout");
-      
       router.replace("/login");
     } catch (error) {
       const err = error as ApiError;
@@ -57,8 +55,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const clearUser = () => {
     setUser(null);
+    localStorage.clear();
     router.replace("/login");
-    console.log('GGG');
     
   };
   useEffect(() => {
